@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kananda Beauty Studio</title>
+<meta name="description" content="Kananda Beauty Studio: manutenção, unhas de gel e nail art. Marca a tua visita pelo WhatsApp.">
+<meta name="theme-color" content="#CEC4B8">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --fundo: #CEC4B8;
+    --claro: #EAE4DA;
+    --marfim: #F4F0E9;
+    --texto: #55504B;
+    --escuro: #37332F;
+    --linha: rgba(85,80,75,.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body { background: var(--fundo); color: var(--texto); font-family: 'DM Sans', sans-serif; }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--escuro); outline-offset: 4px; }
+
+header {
+    width: 100%; height: 95px; padding: 0 7%;
+    display: flex; align-items: center; justify-content: space-between;
+    position: relative; z-index: 10;
+    border-bottom: 1px solid var(--linha);
+}
+
+.logo { font-family: 'Italiana', serif; font-size: 43px; letter-spacing: -5px; }
+.logo-text { font-size: 9px; letter-spacing: 3px; display: block; margin-top: -3px; text-align: center; }
+
+nav { display: flex; align-items: center; gap: 35px; }
+nav a { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; position: relative; }
+nav a::after {
+    content: ""; position: absolute; bottom: -7px; left: 0;
+    width: 0; height: 1px; background: var(--texto); transition: .3s;
+}
+nav a:hover::after, nav a:focus-visible::after { width: 100%; }
+
+.menu { display: none; border: 0; background: none; font-size: 27px; color: var(--texto); cursor: pointer; }
+
+.hero {
+    position: relative;
+    height: calc(100vh - 95px); height: calc(100svh - 95px); min-height: 520px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 40px 9% 70px; gap: 50px;
+}
+.hero-info { padding-left: 5%; }
+.eyebrow { font-size: 12px; letter-spacing: 5px; text-transform: uppercase; }
+
+.hero h1 {
+    font-family: 'Italiana', serif; font-weight: 400;
+    font-size: clamp(55px, 6vw, 88px); line-height: 1.05; margin: 30px 0;
+}
+.hero p { font-size: 15px; line-height: 1.9; max-width: 400px; opacity: .85; margin-bottom: 35px; }
+
+.botao {
+    display: inline-block; border: 1px solid var(--texto);
+    padding: 17px 30px; font-size: 11px; letter-spacing: 2px;
+    text-transform: uppercase; transition: .3s;
+}
+.botao:hover { background: var(--texto); color: var(--marfim); }
+
+.hero-image { height: 100%; max-height: 560px; min-height: 280px; position: relative; }
+.hero-image img { width: 100%; height: 100%; object-fit: cover; }
+.hero-image::after {
+    content: "K.B. — ESTD 2025"; position: absolute;
+    bottom: -30px; right: 0; font-size: 11px; letter-spacing: 3px;
+}
+
+.indicador { position: absolute; bottom: 35px; left: 9%; font-size: 11px; letter-spacing: 3px; }
+
+section { padding: 120px 9%; }
+
+.titulo { text-align: center; margin-bottom: 65px; }
+.titulo small { font-size: 11px; letter-spacing: 5px; }
+.titulo h2 { font-family: 'Italiana', serif; font-size: clamp(38px, 5vw, 58px); font-weight: 400; margin-top: 20px; }
+
+.servicos { background: var(--marfim); }
+.servicos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.servico { border-top: 1px solid var(--linha); padding: 30px 15px; }
+.servico .numero { font-family: 'Italiana', serif; font-size: 27px; opacity: .6; }
+.servico h3 { font-family: 'Italiana', serif; font-size: 27px; font-weight: 400; margin: 20px 0; }
+.servico p { font-size: 14px; line-height: 1.9; opacity: .8; }
+
+.trabalhos { background: var(--fundo); }
+.galeria { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; align-items: center; }
+.galeria img { width: 100%; height: 390px; object-fit: cover; transition: .5s; }
+.galeria img:nth-child(2) { height: 450px; }
+.galeria img:hover { filter: brightness(.85); }
+
+.sobre {
+    background: var(--escuro); color: var(--marfim);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+}
+.sobre img { width: 100%; height: 520px; object-fit: cover; }
+.sobre h2 { font-family: 'Italiana', serif; font-size: 58px; font-weight: 400; margin: 25px 0; }
+.sobre p { font-size: 15px; line-height: 2; opacity: .85; margin-bottom: 20px; max-width: 460px; }
+.sobre .botao { border-color: var(--marfim); margin-top: 15px; }
+.sobre .botao:hover { background: var(--marfim); color: var(--escuro); }
+.sobre a:focus-visible { outline-color: var(--marfim); }
+
+.contactos { background: var(--claro); text-align: center; padding: 140px 20px; }
+.contactos h2 { font-family: 'Italiana', serif; font-size: clamp(42px, 6vw, 70px); font-weight: 400; margin: 25px 0; }
+.contactos p { font-size: 15px; margin-bottom: 35px; line-height: 1.9; }
+
+footer { background: var(--escuro); color: var(--marfim); padding: 55px 9% 25px; }
+footer a:focus-visible { outline-color: var(--marfim); }
+.footer-top { display: flex; justify-content: space-between; align-items: center; padding-bottom: 45px; }
+footer .logo { font-size: 50px; }
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.2); padding-top: 22px;
+    display: flex; justify-content: space-between;
+    font-size: 11px; letter-spacing: 1px; opacity: .8;
+}
+
+.reveal { opacity: 0; transform: translateY(25px); transition: .8s ease; }
+.reveal.visivel { opacity: 1; transform: translateY(0); }
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+@media (max-width: 800px) {
+    header { height: 80px; padding: 0 6%; }
+    .menu { display: block; }
+    nav {
+        display: none; position: absolute; top: 80px; left: 0; width: 100%;
+        background: var(--fundo); flex-direction: column;
+        padding: 30px; gap: 28px; border-bottom: 1px solid var(--linha);
+    }
+    nav.aberto { display: flex; }
+
+    .hero { grid-template-columns: 1fr; height: auto; min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); padding: 30px 7% 60px; gap: 30px; }
+    .hero-info { padding: 0; }
+    .hero h1 { font-size: 46px; margin: 20px 0; }
+    .hero p { margin-bottom: 25px; }
+    .hero-image { height: 34svh; min-height: 220px; }
+    .indicador { display: none; }
+
+    section { padding: 85px 7%; }
+    .servicos-grid { grid-template-columns: 1fr; gap: 5px; }
+    .servico { padding: 25px 5px; }
+
+    .galeria { grid-template-columns: 1fr 1fr; }
+    .galeria img, .galeria img:nth-child(2) { height: 250px; }
+    .galeria img:last-child { grid-column: span 2; height: 330px; }
+
+    .sobre { grid-template-columns: 1fr; gap: 40px; }
+    .sobre img { height: 380px; }
+    .sobre h2 { font-size: 48px; }
+
+    .footer-top { flex-direction: column; gap: 30px; text-align: center; }
+    .footer-bottom { flex-direction: column; gap: 12px; text-align: center; }
+}
+</style>
+<noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+
+<body>
+
+<header>
+    <a href="#inicio" aria-label="Kananda Beauty Studio, início">
+        <div class="logo">
+            KB.
+            <span class="logo-text">KANANDA BEAUTY STUDIO</span>
+        </div>
+    </a>
+
+    <button class="menu" id="menu" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav">☰</button>
+
+    <nav id="nav" aria-label="Principal">
+        <a href="#inicio">Início</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#trabalhos">Trabalhos</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contactos">Contactos</a>
+    </nav>
+</header>
+
+<main>
+
+<div class="hero" id="inicio">
+    <div class="hero-info reveal">
+        <span class="eyebrow">KANANDA BEAUTY STUDIO · ESTD 2025</span>
+
+        <h1>Beauty is in the details.</h1>
+
+        <p>
+            Driven by quality. Chosen by those who know
+            the difference. Um espaço onde a beleza,
+            a qualidade e o cuidado se encontram.
+        </p>
+
+        <a href="#contactos" class="botao">Descobre o nosso espaço</a>
+    </div>
+
+    <div class="hero-image reveal">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1000&q=85" alt="Manicure" width="1000" height="530" decoding="async">
+    </div>
+
+    <div class="indicador" aria-hidden="true">SCROLL TO DISCOVER ↓</div>
+</div>
+
+<section class="servicos" id="servicos">
+    <div class="titulo reveal">
+        <small>WHAT WE OFFER</small>
+        <h2>Os nossos serviços</h2>
+    </div>
+
+    <div class="servicos-grid">
+        <article class="servico reveal">
+            <span class="numero">01</span>
+            <h3>Manutenção</h3>
+            <p>Cuidados e manutenção com atenção a cada detalhe.</p>
+        </article>
+
+        <article class="servico reveal">
+            <span class="numero">02</span>
+            <h3>Unhas de Gel</h3>
+            <p>Elegância, resistência e um resultado personalizado.</p>
+        </article>
+
+        <article class="servico reveal">
+            <span class="numero">03</span>
+            <h3>Nail Art</h3>
+            <p>Pequenos detalhes que tornam cada trabalho único.</p>
+        </article>
+    </div>
+</section>
+
+<section class="trabalhos" id="trabalhos">
+    <div class="titulo reveal">
+        <small>THE ART OF BEAUTY</small>
+        <h2>O nosso trabalho</h2>
+    </div>
+
+    <div class="galeria reveal">
+        <img src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=700&q=85" alt="Trabalho de unhas" width="700" height="390" loading="lazy" decoding="async">
+        <img src="https://images.unsplash.com/photo-1632345031435-8727f6897d53?auto=format&fit=crop&w=700&q=85" alt="Manicure" width="700" height="450" loading="lazy" decoding="async">
+        <img src="https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=700&q=85" alt="Nail art" width="700" height="390" loading="lazy" decoding="async">
+    </div>
+</section>
+
+<section class="sobre" id="sobre">
+    <img class="reveal"
+         src="https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=1000&q=85"
+         alt="Detalhes de manicure" width="1000" height="520" loading="lazy" decoding="async">
+
+    <div class="reveal">
+        <small class="eyebrow">OUR PHILOSOPHY</small>
+
+        <h2>Quality is never an accident.</h2>
+
+        <p>
+            No Kananda Beauty Studio, acreditamos que
+            a verdadeira beleza está na atenção aos
+            pequenos detalhes.
+        </p>
+
+        <p>
+            Cada serviço é uma oportunidade de criar
+            algo especial, com dedicação, qualidade
+            e cuidado.
+        </p>
+
+        <a href="#contactos" class="botao">Conhece-nos</a>
+    </div>
+</section>
+
+<section class="contactos" id="contactos">
+    <small class="eyebrow">YOUR MOMENT STARTS HERE</small>
+
+    <h2>Um momento para ti.</h2>
+
+    <p>
+        Estamos à tua espera.<br>
+        Entra em contacto e marca a tua próxima visita.
+    </p>
+
+    <!-- TROCAR 351000000000 pelo número real da Rayra (351 + 9 dígitos, sem espaços) -->
+    <a href="https://wa.me/351916646576"
+       target="_blank" rel="noopener noreferrer" class="botao">
+        MARCAR PELO WHATSAPP
+    </a>
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-top">
+        <div>
+            <div class="logo">KB.</div>
+            <span class="logo-text">KANANDA BEAUTY STUDIO</span>
+        </div>
+
+        <p class="eyebrow">DRIVEN BY QUALITY.</p>
+    </div>
+
+    <div class="footer-bottom">
+        <span>© 2026 KANANDA BEAUTY STUDIO</span>
+        <span>ESTD 2025 · ALL RIGHTS RESERVED</span>
+    </div>
+</footer>
+
+<script>
+const menu = document.getElementById("menu");
+const nav = document.getElementById("nav");
+
+function fecharMenu() {
+    nav.classList.remove("aberto");
+    menu.textContent = "☰";
+    menu.setAttribute("aria-expanded", "false");
+    menu.setAttribute("aria-label", "Abrir menu");
+}
+
+menu.addEventListener("click", () => {
+    const aberto = nav.classList.toggle("aberto");
+    menu.textContent = aberto ? "✕" : "☰";
+    menu.setAttribute("aria-expanded", String(aberto));
+    menu.setAttribute("aria-label", aberto ? "Fechar menu" : "Abrir menu");
+});
+
+nav.querySelectorAll("a").forEach(link => link.addEventListener("click", fecharMenu));
+document.addEventListener("keydown", e => { if (e.key === "Escape") fecharMenu(); });
+
+const elementos = document.querySelectorAll(".reveal");
+
+if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver((entradas) => {
+        entradas.forEach(entrada => {
+            if (entrada.isIntersecting) {
+                entrada.target.classList.add("visivel");
+                observer.unobserve(entrada.target);
+            }
+        });
+    }, { threshold: 0.12 });
+    elementos.forEach(el => observer.observe(el));
+} else {
+    elementos.forEach(el => el.classList.add("visivel"));
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#37332F">
+<title>Entrar · Kananda Beauty Studio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Italiana&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --fundo: #CEC4B8;
+    --claro: #EAE4DA;
+    --marfim: #F4F0E9;
+    --texto: #55504B;
+    --escuro: #37332F;
+    --linha: rgba(85,80,75,.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    min-height: 100vh; min-height: 100svh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    background: var(--marfim); color: var(--texto);
+    font-family: 'DM Sans', sans-serif;
+}
+
+a { color: inherit; text-decoration: none; }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--escuro); outline-offset: 4px; }
+
+.lado {
+    background: var(--escuro); color: var(--marfim);
+    padding: 60px 9%;
+    display: flex; flex-direction: column; justify-content: space-between;
+}
+.lado a:focus-visible { outline-color: var(--marfim); }
+
+.logo { font-family: 'Italiana', serif; font-size: 50px; letter-spacing: -5px; }
+.logo-text { font-size: 9px; letter-spacing: 3px; display: block; margin-top: -3px; text-align: center; font-family: 'DM Sans', sans-serif; }
+.lado .logo { width: fit-content; }
+
+.lado h1 {
+    font-family: 'Italiana', serif; font-weight: 400;
+    font-size: clamp(44px, 5vw, 72px); line-height: 1.05;
+}
+.lado p { font-size: 14px; line-height: 1.9; opacity: .8; margin-top: 25px; max-width: 340px; }
+.lado small { font-size: 11px; letter-spacing: 3px; opacity: .7; }
+
+.form-area {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 60px 9%;
+}
+
+.voltar { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; position: absolute; top: 45px; right: 6%; }
+
+.caixa { width: 100%; max-width: 380px; margin: 0 auto; }
+.caixa h2 { font-family: 'Italiana', serif; font-weight: 400; font-size: 46px; }
+.caixa > p { font-size: 14px; line-height: 1.8; opacity: .8; margin: 12px 0 40px; }
+
+label { display: block; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 8px; }
+
+.campo { margin-bottom: 28px; position: relative; }
+input {
+    width: 100%; background: transparent; border: 0;
+    border-bottom: 1px solid var(--texto);
+    padding: 10px 0; font: inherit; font-size: 16px; color: var(--escuro);
+}
+input:focus { outline: none; border-bottom-color: var(--escuro); box-shadow: 0 1px 0 var(--escuro); }
+
+.ver {
+    position: absolute; right: 0; bottom: 8px;
+    border: 0; background: none; font: inherit; font-size: 12px;
+    letter-spacing: 1px; color: var(--texto); cursor: pointer; text-decoration: underline;
+}
+
+.entrar {
+    width: 100%; margin-top: 10px; cursor: pointer;
+    border: 1px solid var(--escuro); background: var(--escuro); color: var(--marfim);
+    padding: 18px 30px; font: inherit; font-size: 11px;
+    letter-spacing: 2px; text-transform: uppercase; transition: .3s;
+}
+.entrar:hover { background: transparent; color: var(--escuro); }
+
+[hidden] { display: none !important; }
+.aviso { font-size: 13px; line-height: 1.7; margin-top: 22px; min-height: 22px; }
+
+.ajuda { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--linha); font-size: 13px; line-height: 1.8; }
+.ajuda a { text-decoration: underline; }
+
+@media (max-width: 800px) {
+    body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .lado { padding: 35px 7% 40px; gap: 30px; }
+    .lado h1, .lado p, .lado small { display: none; }
+    .form-area { padding: 50px 7% 60px; }
+    .voltar { top: 40px; right: 7%; color: var(--marfim); }
+    .caixa h2 { font-size: 40px; }
+}
+</style>
+</head>
+
+<body>
+
+<aside class="lado">
+    <a href="../" aria-label="Kananda Beauty Studio, página inicial">
+        <div class="logo">KB.<span class="logo-text">KANANDA BEAUTY STUDIO</span></div>
+    </a>
+
+    <div>
+        <h1>Beauty is in the details.</h1>
+        <p>Gestão de clientes, atendimentos, selos e recompensas num só lugar.</p>
+    </div>
+
+    <small>ESTD 2025</small>
+</aside>
+
+<a href="../" class="voltar">← Voltar ao site</a>
+
+<main class="form-area">
+    <div class="caixa">
+        <h2 id="titulo">Entrar</h2>
+        <p id="subtitulo">Área reservada à gestão do estúdio.</p>
+
+        <form id="login" novalidate>
+            <div class="campo">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" autocomplete="username" required>
+            </div>
+
+            <div class="campo">
+                <label for="senha">Palavra-passe</label>
+                <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+                <button type="button" class="ver" id="ver" aria-controls="senha">Mostrar</button>
+            </div>
+
+            <button type="submit" class="entrar">Entrar</button>
+            <p class="aviso" id="aviso" role="status"></p>
+        </form>
+
+        <div class="ajuda" id="ajuda">
+            Esqueceste-te da palavra-passe? Pede ajuda a quem gere o site.
+        </div>
+
+        <div id="sessao" hidden>
+            <p id="sessao-texto"></p>
+            <button type="button" class="entrar" id="sair">Sair</button>
+        </div>
+    </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = "https://ivzmatbvwmeyiqfalfqu.supabase.co";
+const SUPABASE_KEY = "sb_publishable_qK5guoFCSH6Ecw1sX3wJ-Q_aRG08JFp"; // chave pública, pode ficar no site
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const form = document.getElementById("login");
+const senha = document.getElementById("senha");
+const ver = document.getElementById("ver");
+const aviso = document.getElementById("aviso");
+const botao = form.querySelector(".entrar");
+const sessao = document.getElementById("sessao");
+
+ver.addEventListener("click", () => {
+    const escondida = senha.type === "password";
+    senha.type = escondida ? "text" : "password";
+    ver.textContent = escondida ? "Esconder" : "Mostrar";
+});
+
+function mostrarLogin() {
+    form.hidden = false;
+    document.getElementById("ajuda").hidden = false;
+    sessao.hidden = true;
+    document.getElementById("titulo").textContent = "Entrar";
+    document.getElementById("subtitulo").textContent = "Área reservada à gestão do estúdio.";
+}
+
+function mostrarSessao(nome) {
+    form.hidden = true;
+    document.getElementById("ajuda").hidden = true;
+    sessao.hidden = false;
+    document.getElementById("titulo").textContent = "Olá, " + nome;
+    document.getElementById("subtitulo").textContent = "Sessão iniciada.";
+    document.getElementById("sessao-texto").textContent = "O painel de gestão vai ficar aqui.";
+}
+
+// Só contas com role "admin" podem entrar nesta área
+async function verificarAcesso() {
+    const { data: { session } } = await db.auth.getSession();
+    if (!session) { mostrarLogin(); return; }
+
+    const { data: perfil, error } = await db
+        .from("profiles").select("nome, role").eq("id", session.user.id).single();
+
+    if (error || !perfil || perfil.role !== "admin") {
+        await db.auth.signOut();
+        mostrarLogin();
+        aviso.textContent = "Esta conta não tem acesso à administração.";
+        return;
+    }
+    mostrarSessao(perfil.nome);
+}
+
+form.addEventListener("submit", async e => {
+    e.preventDefault();
+    aviso.textContent = "";
+    botao.disabled = true;
+
+    const { error } = await db.auth.signInWithPassword({
+        email: document.getElementById("email").value.trim(),
+        password: senha.value
+    });
+
+    if (error) {
+        aviso.textContent = /confirm/i.test(error.message)
+            ? "Confirma primeiro o email."
+            : "Email ou palavra-passe incorretos.";
+        botao.disabled = false;
+        return;
+    }
+
+    await verificarAcesso();
+    senha.value = "";
+    botao.disabled = false;
+});
+
+document.getElementById("sair").addEventListener("click", async () => {
+    await db.auth.signOut();
+    aviso.textContent = "";
+    mostrarLogin();
+});
+
+verificarAcesso();
+</script>
+
+</body>
+</html>
